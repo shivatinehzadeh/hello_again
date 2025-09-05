@@ -10,6 +10,7 @@ class AppUser(models.Model):
     address_id = models.ForeignKey('Address', on_delete=models.CASCADE, related_name='appusers')
     birthday = models.DateField()
     last_updated = models.DateTimeField(auto_now=True)
+    
     class Meta:
         indexes = [
             models.Index(fields=['first_name']),

@@ -12,6 +12,8 @@ from .pagination import StandardResultsSetPagination
 logger = logging.getLogger(__name__)
 
 class AppUserView(generics.ListAPIView):
+    queryset = AppUser.objects.all().select_related('address_id')\
+                .prefetch_related('customer_relationship')
     serializer_class = AppUserSerializer
     filterset_class = AppUserFilter
     filter_backends = [DjangoFilterBackend, filters.OrderingFilter]
@@ -21,18 +23,8 @@ class AppUserView(generics.ListAPIView):
                        'customer_relationship__last_activity']
     ordering = ['id']
     pagination_class = StandardResultsSetPagination
-    # pagination_class.page_size = 200
 
-    
-    def get_queryset(self):
-        try:
-            logger.info("AppUserView get_queryset method called")
-            return AppUser.objects.all().select_related('address_id')\
-                .prefetch_related('customer_relationship')
-        except Exception as e:
-            logger.error(f"Error in AppUserView get_queryset method: {e}")
-            return AppUser.objects.none()
-    
+
     def list(self, request, *args, **kwargs):
         try:
             logger.info("AppUserView list method called to record benchmarking info")
