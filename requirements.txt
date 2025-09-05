@@ -2,3 +2,4 @@ django
 djangorestframework
 drf_spectacular
 django-cors-headers
+python-dotenv
