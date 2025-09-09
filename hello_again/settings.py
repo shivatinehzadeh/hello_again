@@ -92,7 +92,7 @@ WSGI_APPLICATION = "hello_again.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv('NAME'),
+        "NAME": os.getenv('DB_NAME'),
         "USER": os.getenv('USER'),     
         "PASSWORD": os.getenv('PASSWORD'),  
         "HOST": os.getenv('HOST'),
@@ -147,3 +147,15 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:8000",
 ]
+
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": f"redis://{os.getenv('REDIS_HOST', 'redis')}:{os.getenv('REDIS_PORT', 6379)}/0",
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        }
+    }
+}
+
+TESTING = os.environ.get("DJANGO_TESTING", "false").lower() in ["1", "true"]
