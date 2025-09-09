@@ -5,17 +5,19 @@ class AppUser(models.Model):
     last_name = models.CharField(max_length=100)
     gender = models.CharField(max_length=10)
     customer_id = models.CharField(max_length=20, unique=True)
-    phone_number = models.CharField(max_length=15)
+    phone_number = models.CharField(max_length=15, unique=True)
     created = models.DateTimeField(auto_now_add=True)
-    address_id = models.ForeignKey('Address', on_delete=models.CASCADE, related_name='appusers')
+    address = models.ForeignKey('Address', on_delete=models.CASCADE, related_name='appusers')
     birthday = models.DateField()
     last_updated = models.DateTimeField(auto_now=True)
     
     class Meta:
+        db_table = 'app_user'
         indexes = [
             models.Index(fields=['first_name']),
             models.Index(fields=['last_name']),
             models.Index(fields=['customer_id']),
+            models.Index(fields=['first_name', 'last_name']),   
         ]
     
 class Address(models.Model):
@@ -26,6 +28,7 @@ class Address(models.Model):
     country = models.CharField(max_length=50)
     
     class Meta:
+        db_table = 'address'
         indexes = [
             models.Index(fields=['city']),
             models.Index(fields=['country']),
@@ -34,14 +37,16 @@ class Address(models.Model):
         ]
     
 class CustomerRelationship(models.Model):
-    appuser_id = models.ForeignKey(AppUser, on_delete=models.CASCADE, related_name='customer_relationship')
+    app_user = models.ForeignKey(AppUser, on_delete=models.CASCADE, related_name='customer_relationship')
     points = models.IntegerField()
     created = models.DateTimeField(auto_now_add=True)
     last_activity = models.DateTimeField(auto_now=True)
     
     class Meta:
+        db_table = 'customer_relationship'
         indexes = [
             models.Index(fields=['points']),
+            models.Index(fields=['app_user','points']),
             models.Index(fields=['last_activity']),
         ]
     
